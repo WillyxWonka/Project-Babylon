@@ -12,6 +12,22 @@ def build_vocabulary(text: str):
         itos[index]=character
     
     return stoi, itos
+
+def encode(text: str, stoi: dict[str,int]) -> list[int]:
+    answer = []
+
+    for character in text:
+        answer.append(stoi[character])
+
+    return answer
    
 
+def decode(tokens: list[int], itos: dict[str,int]) -> str:
+    answer: list[character] = []
+
+    for int in tokens:
+        answer.append(itos[int])
+
+    return "".join(answer)
+   
 
