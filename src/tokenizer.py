@@ -22,12 +22,20 @@ def encode(text: str, stoi: dict[str,int]) -> list[int]:
     return answer
    
 
-def decode(tokens: list[int], itos: dict[str,int]) -> str:
-    answer: list[character] = []
+def decode(tokens: list[int], itos: dict[int, str]) -> str:
+    answer: list[str] = []
 
-    for int in tokens:
-        answer.append(itos[int])
+    for token in tokens:
+        answer.append(itos[token])
 
     return "".join(answer)
-   
 
+
+def create_training_pairs(tokens: list[int]) -> tuple[list[int], list[int]]:
+    inputs: list[int] = []
+    targets: list[int] = []
+
+    inputs = tokens[:-1]
+    targets = tokens[1:]
+
+    return inputs, targets

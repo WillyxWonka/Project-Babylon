@@ -1,4 +1,4 @@
-from src.tokenizer import build_vocabulary, encode, decode 
+from src.tokenizer import build_vocabulary, encode, decode,create_training_pairs 
 
 with open("data/shakespeare.txt", "r", encoding="utf-8") as file:
     text = file.read()
@@ -6,15 +6,24 @@ with open("data/shakespeare.txt", "r", encoding="utf-8") as file:
 
 stoi, itos = build_vocabulary(text)
 
-list = encode(["h","e","l","l","o"], stoi)
-word = decode(list, itos) 
+# encoded = encode(text, stoi)
+# decoded = decode(encoded, itos)
+#
+# assert text == decoded
+
+sample = encode("hello", stoi)
+
+inputs, targets = create_training_pairs(text)
+
 
 print("------------------------------------------------------------------")
+# print("Tokenizer test passed!")
+# print("Total tokens:", len(encoded))
+# print("First 20 tokens:", encoded[:20])
 
-#print("String to int: ", stoi)
-#print("--- --- --- ---")
-#print("Int to string: ", itos)
-print("encoded: " ,list)
-print("decoded: " ,word)
+
+print("Inputs:", inputs)
+print("Targets:", targets)
+
 print("------------------------------------------------------------------")
 
