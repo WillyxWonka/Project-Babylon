@@ -10,4 +10,9 @@ def initialize_counts(vocab_size: int) -> list[list[int]]:
         
         matrix.append(row)
     
-    return matrix 
+    return matrix
+
+def train_bigram(counts: list[list[int]], inputs: list[int],targets: list[int]) -> None:
+    
+    for current_token, next_token in zip(inputs, targets):
+        counts[current_token][next_token] += 1

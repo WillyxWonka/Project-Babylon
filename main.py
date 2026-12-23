@@ -1,6 +1,6 @@
 from src.tokenizer import build_vocabulary, encode, decode,create_training_pairs 
 from src.dataset import split_dataset
-from src.bigram import initialize_counts
+from src.bigram import initialize_counts, train_bigram
 
 # turn dataset into a variable "text" 
 with open("data/shakespeare.txt", "r", encoding="utf-8") as file:
@@ -39,9 +39,25 @@ print("Tokenizer END---------------\n")
 #----BIGRAM TEST--------------------
 counts = initialize_counts(len(stoi))
 
+#initialize bigram matrix for pair counts 
 print("Bigram-------------------")
 print("Rows:", len(counts))
 print("Columns:", len(counts[0]))
+
+#populate bigram count matrix with training data 
+train_bigram(counts, train_inputs, train_targets)
+print("Training complete!")
+
+
+#verify bigram counts/transitions have been recorded
+total_counts = 0
+
+for row in counts:
+    total_counts += sum(row)
+
+print("Total learned transitions:", total_counts)
+assert total_counts == len(train_inputs)
+
 print("Bigram END----------------\n")
 
 assert len(counts) == len(stoi)
