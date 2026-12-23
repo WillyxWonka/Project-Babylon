@@ -1,6 +1,6 @@
 from src.tokenizer import build_vocabulary, encode, decode,create_training_pairs 
 from src.dataset import split_dataset
-from src.bigram import initialize_counts, train_bigram
+from src.bigram import initialize_counts, train_bigram, get_probabilities
 
 # turn dataset into a variable "text" 
 with open("data/shakespeare.txt", "r", encoding="utf-8") as file:
@@ -64,5 +64,18 @@ assert len(counts) == len(stoi)
 assert len(counts[0]) == len(stoi)
 #------------------------------------
 
+#----PROBOBILITIES TEST--------------
+current_token = stoi["q"]
 
+probabilities = get_probabilities(counts, current_token)
+
+print("Probabilites----------------\n")
+
+for index, probability in enumerate(probabilities):
+
+    if probability > 0:
+        print("key: " + itos[index] + " Probability: ", probability)
+
+print("Probabilities END----------------\n")
+#------------------------------------
 
