@@ -20,10 +20,20 @@ def train_bigram(counts: list[list[int]], inputs: list[int],targets: list[int]) 
 
 def get_probabilities( counts: list[list[int]], current_token: int ) -> list[float]:
     
-    probobilities: list[float] = []
+    probabilities: list[float] = []
+    
+    row: list[int] = counts[current_token]
+    row_sum = sum(row)
+
+    if row_sum == 0:
+        for count in row:
+            probabilities.append(1.0 / len(row))
+
+        return probabilities
+
 
     for prob in counts[current_token]:
-        probobilities.append(prob/sum(counts[current_token]))
+        probabilities.append(prob/row_sum)
         
-    return probobilities
+    return probabilities
 
