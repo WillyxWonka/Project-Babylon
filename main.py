@@ -1,6 +1,6 @@
 from src.tokenizer import build_vocabulary, encode, decode,create_training_pairs 
 from src.dataset import split_dataset
-from src.bigram import initialize_counts, train_bigram, get_probabilities
+from src.bigram import initialize_counts, train_bigram, get_probabilities, predict_next_token
 
 # turn dataset into a variable "text" 
 with open("data/shakespeare.txt", "r", encoding="utf-8") as file:
@@ -12,8 +12,8 @@ stoi, itos = build_vocabulary(text)
 
 #----ENCODE AND DECODE TEST-------
 encoded = encode(text, stoi)
-# decoded = decode(encoded, itos)
-# assert text == decoded
+decoded = decode(encoded, itos)
+assert text == decoded
 #sample = encode("hello", stoi)
 #inputs, targets = create_training_pairs(text)
 
@@ -44,7 +44,7 @@ print("Bigram-------------------")
 print("Rows:", len(counts))
 print("Columns:", len(counts[0]))
 
-#populate bigram count matrix with training data 
+#populate bigram count matrix with training data via reference because python can do that 
 train_bigram(counts, train_inputs, train_targets)
 print("Training complete!")
 
@@ -79,3 +79,15 @@ for index, probability in enumerate(probabilities):
 print("Probabilities END----------------\n")
 #------------------------------------
 
+#----PREDICT_NEXT_TOKEN TEST --------------
+current_token_predict = stoi["g"]
+
+predicted_token = predict_next_token(counts, current_token_predict)
+
+print("Predict_next_token----------------\n")
+
+print("Input:", itos[current_token_predict])
+print("Prediction:", itos[predicted_token])
+
+print("Predict_next_token END----------------\n")
+#--------------------------------------------

@@ -34,8 +34,10 @@ def decode(tokens: list[int], itos: dict[int, str]) -> str:
 def create_training_pairs(tokens: list[int]) -> tuple[list[int], list[int]]:
     inputs: list[int] = []
     targets: list[int] = []
-
+    
+    #"starting at 0 up to the end -1 "
     inputs = tokens[:-1]
+    #"starting at 1(not zroe) going to the end"
     targets = tokens[1:]
 
     return inputs, targets

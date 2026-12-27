@@ -1,6 +1,8 @@
+import random 
+
 def initialize_counts(vocab_size: int) -> list[list[int]]:
 
-    # Construct a vocab_size x vocab_size matrix
+    # Construct a vocab_size x vocab_size matrix of zeros
     matrix: list[list[int]] = []
 
     for i in range(vocab_size):
@@ -36,4 +38,21 @@ def get_probabilities( counts: list[list[int]], current_token: int ) -> list[flo
         probabilities.append(prob/row_sum)
         
     return probabilities
+
+
+#predict next token based random value using python.random from the tokens row in the counts matrix
+def predict_next_token( counts: list[list[int]], current_token: int) -> int:
+    
+    #this represents the keys used for the rows of the counts matrix of 0-64 or whatever length is
+    possible_tokens = list(range(len(counts)))
+
+    #gets  the probablity row/options of the current_token from the counts matrix
+    probabilities: list[float] = get_probabilities(counts, current_token)
+    
+    #random.choices returns an array not the singular value youd think, even if it only returns a single value or the "k" parameter
+    selectedResponse = random.choices( possible_tokens, weights=probabilities, k=1 )
+    selected = selectedResponse[0]
+    
+    return selected
+
 
