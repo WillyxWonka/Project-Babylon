@@ -1,6 +1,6 @@
 from src.tokenizer import build_vocabulary, encode, decode,create_training_pairs 
 from src.dataset import split_dataset
-from src.bigram import initialize_counts, train_bigram, get_probabilities, predict_next_token
+from src.bigram import initialize_counts, train_bigram, get_probabilities, predict_next_token, generate
 
 # turn dataset into a variable "text" 
 with open("data/shakespeare.txt", "r", encoding="utf-8") as file:
@@ -80,14 +80,24 @@ print("Probabilities END----------------\n")
 #------------------------------------
 
 #----PREDICT_NEXT_TOKEN TEST --------------
-current_token_predict = stoi["g"]
-
-predicted_token = predict_next_token(counts, current_token_predict)
-
+current_token_predict = stoi["q"]
+#
+# predicted_token = predict_next_token(counts, current_token_predict)
+#
 print("Predict_next_token----------------\n")
+#
+# print("Input:", itos[current_token_predict])
+# print("Prediction:", itos[predicted_token])
+#
+output = generate(counts, current_token_predict, 20)
+outputDecoded = []
+
+for token in output:
+    outputDecoded.append(itos[token])
+
 
 print("Input:", itos[current_token_predict])
-print("Prediction:", itos[predicted_token])
+print("output:", "".join(outputDecoded) )
 
 print("Predict_next_token END----------------\n")
 #--------------------------------------------

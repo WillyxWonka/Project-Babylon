@@ -55,4 +55,13 @@ def predict_next_token( counts: list[list[int]], current_token: int) -> int:
     
     return selected
 
+def generate(counts: list[list[int]], start_token: int, num_tokens: int)->list[int]:
+    tokenResponseKeys: list[int] = []
+    current_token = start_token
+    tokenResponseKeys.append(current_token)
 
+    for i in range(num_tokens):
+        current_token = predict_next_token(counts, current_token)
+        tokenResponseKeys.append(current_token)
+    
+    return tokenResponseKeys
