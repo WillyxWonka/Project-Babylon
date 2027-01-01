@@ -90,10 +90,7 @@ print("Predict_next_token----------------\n")
 # print("Prediction:", itos[predicted_token])
 #
 output = generate(counts, current_token_predict, 20)
-outputDecoded = []
-
-for token in output:
-    outputDecoded.append(itos[token])
+outputDecoded = decode(output, itos);
 
 
 print("Input:", itos[current_token_predict])

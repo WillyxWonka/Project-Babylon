@@ -19,23 +19,24 @@ def train_bigram(counts: list[list[int]], inputs: list[int],targets: list[int]) 
     for current_token, next_token in zip(inputs, targets):
         counts[current_token][next_token] += 1
 
-
-def get_probabilities( counts: list[list[int]], current_token: int ) -> list[float]:
+#"laplace smoothing"" is added to get better probabilities and prevent 0.0 probabilities
+def get_probabilities( counts: list[list[int]], current_token: int, alpha: float = 0.0 ) -> list[float]:
     
     probabilities: list[float] = []
     
     row: list[int] = counts[current_token]
     row_sum = sum(row)
+    vocab_size = len(row)
 
-    if row_sum == 0:
+    if row_sum == 0 and alpha == 0.0:
         for count in row:
-            probabilities.append(1.0 / len(row))
+            probabilities.append(1.0 / vocab_size)
 
         return probabilities
 
 
-    for prob in counts[current_token]:
-        probabilities.append(prob/row_sum)
+    for prob in row:
+        probabilities.append((prob + alpha)/(row_sum + (alpha * vocab_size)))
         
     return probabilities
 
@@ -47,7 +48,7 @@ def predict_next_token( counts: list[list[int]], current_token: int) -> int:
     possible_tokens = list(range(len(counts)))
 
     #gets  the probablity row/options of the current_token from the counts matrix
-    probabilities: list[float] = get_probabilities(counts, current_token)
+    probabilities: list[float] = get_probabilities(counts, current_token, 1.0)
     
     #random.choices returns an array not the singular value youd think, even if it only returns a single value or the "k" parameter
     selectedResponse = random.choices( possible_tokens, weights=probabilities, k=1 )
