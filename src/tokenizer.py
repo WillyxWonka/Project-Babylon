@@ -30,8 +30,18 @@ def decode(tokens: list[int], itos: dict[int, str]) -> str:
 
     return "".join(answer)
 
-
+# creates the pair of current token and the next token that follows it
+# these are the raw tokens also nothing is probabilit-ized or counted here 
+# just a list of inputs and a "1-shifted list" of the target outputs 
 def create_training_pairs(tokens: list[int]) -> tuple[list[int], list[int]]:
+    """
+        Splits a sequence of token IDs into aligned (input, target) pairs 
+        for next-token prediction.
+
+        Note: Operates strictly on raw integer token IDs before embeddings, 
+        logits, or probabilities are computed.
+    """
+
     inputs: list[int] = []
     targets: list[int] = []
     

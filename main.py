@@ -1,6 +1,7 @@
 from src.tokenizer import build_vocabulary, encode, decode,create_training_pairs 
 from src.dataset import split_dataset
 from src.bigram import initialize_counts, train_bigram, get_probabilities, predict_next_token, generate
+from src.evaluation import evaluate_bigram
 
 # turn dataset into a variable "text" 
 with open("data/shakespeare.txt", "r", encoding="utf-8") as file:
@@ -14,8 +15,9 @@ stoi, itos = build_vocabulary(text)
 encoded = encode(text, stoi)
 decoded = decode(encoded, itos)
 assert text == decoded
-#sample = encode("hello", stoi)
-#inputs, targets = create_training_pairs(text)
+sample = encode("hello", stoi)
+
+inputs, targets = create_training_pairs(text)
 
 #print("Inputs:", inputs)
 #print("Targets:", targets)
@@ -23,7 +25,7 @@ assert text == decoded
 #-----------------------------------
 
 #----TOKENIZE DATASET TEST---------
-train, validation = split_dataset(encoded)
+train, validation = split_dataset(encoded) 
 
 train_inputs, train_targets = create_training_pairs(train)
 
@@ -60,6 +62,7 @@ assert total_counts == len(train_inputs)
 
 print("Bigram END----------------\n")
 
+#build a zero'ed out matrix of the size of vocabulary x vocabulary 
 assert len(counts) == len(stoi)
 assert len(counts[0]) == len(stoi)
 #------------------------------------
@@ -98,3 +101,32 @@ print("output:", "".join(outputDecoded) )
 
 print("Predict_next_token END----------------\n")
 #--------------------------------------------
+
+
+#-----EVALUATE BIGRAM TEST --------------
+
+training_loss = evaluate_bigram(
+    counts,
+    train_inputs,
+    train_targets
+)
+
+validation_loss = evaluate_bigram(
+    counts,
+    val_inputs,
+    val_targets
+)
+print("Evaluate Bigram----------------\n")
+
+print("Training loss:", training_loss)
+print("Validation loss:", validation_loss)
+
+print("Evaluate Bigram END----------------\n")
+
+#------------------------------------------
+
+
+
+
+
+
