@@ -4,7 +4,7 @@ from src.bigram import get_probabilities
 
 def evaluate_bigram( counts: list[list[int]], inputs: list[int], targets: list[int]) -> float:
     
-    total_loss: int = 0
+    total_loss: float = 0.0
     num_pairs: int = len(targets)
 
     for index, current_token in enumerate(inputs):

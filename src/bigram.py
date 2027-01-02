@@ -34,9 +34,9 @@ def get_probabilities( counts: list[list[int]], current_token: int, alpha: float
 
         return probabilities
 
-
+    denominator = row_sum + (alpha * vocab_size)
     for prob in row:
-        probabilities.append((prob + alpha)/(row_sum + (alpha * vocab_size)))
+        probabilities.append((prob + alpha)/denominator)
         
     return probabilities
 
